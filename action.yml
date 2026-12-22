@@ -168,14 +168,13 @@ runs:
     - name: Install yq for YAML processing
       if: hashFiles('sushi-config.yaml') != ''
       run: |
-        YQ_VERSION=$(curl -s https://api.github.com/repos/mikefarah/yq/releases/latest | jq -r '.tag_name')
-        if [ -z "$YQ_VERSION" ] || [ "$YQ_VERSION" = "null" ]; then
-          echo "ERROR: Failed to determine latest yq version from GitHub API"
-          exit 1
+        # GitHub-hosted Ubuntu runners already include mikefarah/yq. Download it only when it is missing (or another
+        # tool named yq is installed), without the GitHub API: its rate limit for anonymous calls is per IP address.
+        if ! yq --version 2>/dev/null | grep -q mikefarah; then
+          sudo wget -qO /usr/bin/yq https://github.com/mikefarah/yq/releases/latest/download/yq_linux_amd64
+          sudo chmod +x /usr/bin/yq
         fi
-        sudo wget -qO /usr/bin/yq "https://github.com/mikefarah/yq/releases/download/${YQ_VERSION}/yq_linux_amd64"
-        sudo chmod +x /usr/bin/yq
-        echo "Installed yq version: $(yq --version)"
+        echo "Using yq version: $(yq --version)"
       shell: bash
        
     # Determine FHIR version source and dependency handling strategy
