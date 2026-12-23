@@ -45,7 +45,7 @@ inputs:
     default: false
   FIRELY_TERMINAL_VERSION:
     description: 'Version of Firely Terminal used for .NET-based validation'
-    default: '4.0.0'
+    default: '5.0.0'
     required: true
   FHIR_PACKAGE_CACHE_ENABLED:
     description: 'Boolean flag to cache the FHIR packages restored by Firely Terminal between runs. In a public repository, workflows from fork pull requests can read this cache, so do not enable it when the packages include private Simplifier or ZTS packages.'
